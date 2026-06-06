@@ -8,7 +8,7 @@ import astro from "eslint-plugin-astro"
 import astroParser from "astro-eslint-parser"
 import prettier from "eslint-config-prettier"
 import reactHooks from "eslint-plugin-react-hooks"
-import { globalIgnores } from "eslint/config"
+import { globalIgnores, defineConfig } from "eslint/config"
 
 interface EslintPlugin {
   rules?: Record<string, { create: (context: unknown) => unknown }>
@@ -49,7 +49,7 @@ function shimPlugin(plugin: unknown) {
 shimPlugin(react)
 shimPlugin(reactHooks)
 
-export default tseslint.config([
+export default defineConfig(
   globalIgnores([
     "node_modules/",
     ".astro/",
@@ -79,7 +79,7 @@ export default tseslint.config([
     files: ["**/*.{js,mjs,cjs,ts,mts,cts,jsx,tsx}"],
     languageOptions: { globals: { ...globals.browser } },
   },
-  tseslint.configs.recommended,
+  ...tseslint.configs.recommended,
   {
     settings: {
       react: {
@@ -87,7 +87,10 @@ export default tseslint.config([
       },
     },
     files: ["**/*.{js,mjs,cjs,ts,mts,cts,jsx,tsx}"],
-    plugins: { reactHooks, react },
+    plugins: {
+      reactHooks: reactHooks as any,
+      react: react as any,
+    },
     extends: [
       reactHooks.configs.flat["recommended-latest"],
       react.configs.flat.recommended,
@@ -110,4 +113,4 @@ export default tseslint.config([
     files: ["**/*.astro"],
   },
   prettier,
-])
+)

@@ -29,7 +29,6 @@ const filesToCopy = module.files?.map(file => {
     path:
       file.target ??
       `${pathFromType}/${registryItem}.${file.path.split(".").pop()}`,
-    // TODO: In what cases is content undefined?
     content: file.content ?? "",
   }
 })
