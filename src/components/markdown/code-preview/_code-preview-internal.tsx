@@ -1,26 +1,6 @@
-import {
-    ICON_LIBRARIES,
-    iconLibraryToLabel,
-    type IconLibrary,
-} from "@/components/registry-helpers/icon-placeholder"
-import { Button } from "@/components/ui/button"
 import { Card, CardContent } from "@/components/ui/card"
-import { Label } from "@/components/ui/label"
-import {
-    Popover,
-    PopoverContent,
-    PopoverTrigger,
-} from "@/components/ui/popover"
-import {
-    Select,
-    SelectContent,
-    SelectItem,
-    SelectTrigger,
-    SelectValue,
-} from "@/components/ui/select"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
-import { useLocalStorage } from "@/hooks/useLocalStorage"
-import { Loader2Icon, SettingsIcon } from "lucide-react"
+import { Loader2Icon } from "lucide-react"
 import { lazy, Suspense, type ReactNode } from "react"
 
 export type Demo =
@@ -42,6 +22,8 @@ export type Demo =
   | "password-input/basic"
   | "password-input/form"
   | "password-input/password-strength"
+  | "oxide-header/basic"
+
 
 export function CodePreviewInternal({
   demo,
@@ -52,10 +34,6 @@ export function CodePreviewInternal({
 }) {
   const componentName = demo.split("/")[0]
   const Component = getComponent(componentName, demo.split("/")[1])
-  const [iconLibrary, setIconLibrary] = useLocalStorage<IconLibrary>(
-    "preferred-icon-library",
-    "lucide",
-  )
 
   return (
     <Tabs defaultValue="preview" className="not-content">
@@ -66,46 +44,6 @@ export function CodePreviewInternal({
         <TabsTrigger value="code" className="flex-grow-0">
           Code
         </TabsTrigger>
-        <div className="ml-auto flex items-center gap-2">
-          <Popover>
-            <PopoverTrigger asChild>
-              <Button variant="ghost" size="icon" className="size-8">
-                <SettingsIcon className="size-4" />
-                <span className="sr-only">Settings</span>
-              </Button>
-            </PopoverTrigger>
-            <PopoverContent className="w-80" align="end">
-              <div className="grid gap-4">
-                <div className="space-y-2">
-                  <h4 className="leading-none font-medium">Preview Settings</h4>
-                  <p className="text-sm text-muted-foreground">
-                    Customize how components are displayed
-                  </p>
-                </div>
-                <div className="grid gap-2">
-                  <Label htmlFor="icon-library">Icon Library</Label>
-                  <Select
-                    value={iconLibrary}
-                    onValueChange={value =>
-                      setIconLibrary(value as IconLibrary)
-                    }
-                  >
-                    <SelectTrigger id="icon-library" className="w-full">
-                      <SelectValue placeholder="Select icon library" />
-                    </SelectTrigger>
-                    <SelectContent>
-                      {ICON_LIBRARIES.map(lib => (
-                        <SelectItem key={lib} value={lib}>
-                          {iconLibraryToLabel(lib)}
-                        </SelectItem>
-                      ))}
-                    </SelectContent>
-                  </Select>
-                </div>
-              </div>
-            </PopoverContent>
-          </Popover>
-        </div>
       </TabsList>
       <Card className="no-scrollbar h-[450px] overflow-y-auto rounded-lg bg-transparent p-0">
         <CardContent className="h-full p-0">

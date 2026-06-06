@@ -1,7 +1,7 @@
 import {
   PasswordInput,
   PasswordInputStrengthChecker,
-} from "@/registry/experimental/items/password-input/components/password-input"
+} from "@/registry/new-york/items/password-input/components/password-input"
 
 export default function PasswordInputStrength() {
   return (
