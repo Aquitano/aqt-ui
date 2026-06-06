@@ -14,7 +14,7 @@
   },
   "dependencies": {
     "@astrojs/react": "^5.0.7",
-    "@astrojs/starlight": "^0.38.5",
+    "@astrojs/starlight": "^0.39.3",
     "@astrojs/starlight-tailwind": "^5.0.0",
     "@expressive-code/plugin-line-numbers": "^0.42.0",
     "@fontsource/geist-mono": "^5.2.8",
