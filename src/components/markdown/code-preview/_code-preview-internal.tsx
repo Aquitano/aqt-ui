@@ -24,7 +24,6 @@ export type Demo =
   | "password-input/password-strength"
   | "oxide-header/basic"
 
-
 export function CodePreviewInternal({
   demo,
   children,
