@@ -74,7 +74,7 @@
     },
     {
       "name": "oxide-header",
-      "description": "A replica of the Oxide website's premium morphing dropdown navbar.",
+      "description": "A premium morphing dropdown navbar with animated panel transitions. Inspired by Oxide; supply your own menu content via the items prop.",
       "type": "registry:component",
       "files": [
         {

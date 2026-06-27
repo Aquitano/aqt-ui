@@ -1,6 +1,6 @@
 ---
 title: Oxide Header
-description: A premium, highly interactive replica of the Oxide website's morphing dropdown navbar.
+description: A premium morphing dropdown navbar with animated panel transitions. Inspired by Oxide; bring your own menu content.
 ---
 
 import CodePreview from "@/components/markdown/code-preview/code-preview.astro"
@@ -14,10 +14,30 @@ import Installation from "@/components/markdown/installation-tabs/installation-t
 
 ## Usage
 
+The header is a reusable engine: it measures and morphs to fit whatever you pass
+as each item's `content`. Supply the menu structure via the `items` prop.
+
 ```tsx
-import { OxideHeader } from "@/components/ui/oxide-header"
+import { OxideHeader, type OxideNavItem } from "@/components/ui/oxide-header"
 ```
 
 ```tsx
-<OxideHeader />
+const items: OxideNavItem[] = [
+  { label: "PRODUCT", content: <ProductMenu /> },
+  { label: "SOLUTIONS", content: <SolutionsMenu /> },
+]
+
+;<OxideHeader items={items} />
+```
+
+## Theming
+
+Colors come from `--oxide-*` CSS variables set on the root, so menu content
+shares the same palette. Override any of them to retheme:
+
+```tsx
+<OxideHeader
+  items={items}
+  style={{ "--oxide-accent": "#7dd3fc" } as React.CSSProperties}
+/>
 ```
